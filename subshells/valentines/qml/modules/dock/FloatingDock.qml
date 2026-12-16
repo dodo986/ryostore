@@ -195,12 +195,10 @@ PanelWindow {
         var out = [];
         var seen = {};
 
-        function matchWindows(key) {
+        function matchWindows(appId) {
             var res = [];
             for (var w = 0; w < wins.length; ++w) {
-                var aid = String(wins[w].appId || "").toLowerCase();
-                if (aid.length === 0) continue;
-                if (aid === key || aid.indexOf(key) >= 0 || (key.indexOf(aid) >= 0 && aid.length > 2)) {
+                if (DockService.sameId(appId, wins[w].appId)) {
                     res.push(wins[w]);
                 }
             }
@@ -208,12 +206,11 @@ PanelWindow {
         }
 
         for (var i = 0; i < pins.length; ++i) {
-            var pid = String(pins[i]);
-            var key = pid.toLowerCase();
-            if (key.length === 0) continue;
-            seen[key] = true;
+            var pid = String(pins[i] || "");
+            if (pid.length === 0) continue;
+            seen[pid] = true;
             var entry = AppService.findById(pid);
-            var mw = matchWindows(key);
+            var mw = matchWindows(pid);
             if (!entry && mw.length === 0) continue;
             var focusedWin = null;
             for (var f = 0; f < mw.length; ++f) { if (mw[f].focused) { focusedWin = mw[f]; break; } }
@@ -235,18 +232,17 @@ PanelWindow {
             var win = wins[j];
             var wid = String(win.appId || "");
             if (wid.length === 0) continue;
-            var wKey = wid.toLowerCase();
             var already = false;
             for (var k in seen) {
-                if (wKey === k || wKey.indexOf(k) >= 0 || (k.indexOf(wKey) >= 0 && wKey.length > 2)) {
+                if (DockService.sameId(k, wid)) {
                     already = true;
                     break;
                 }
             }
             if (already) continue;
-            seen[wKey] = true;
+            seen[wid] = true;
             var wEntry = AppService.findById(wid);
-            var wMatches = matchWindows(wKey);
+            var wMatches = matchWindows(wid);
             var wFoc = false;
             for (var wf = 0; wf < wMatches.length; ++wf) if (wMatches[wf].focused) wFoc = true;
             out.push({

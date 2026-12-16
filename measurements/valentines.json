@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 15.943,
-      "gpuMB": 250.9,
-      "launchesPerMin": 27.0,
+      "cpuPct": 1.95,
+      "gpuMB": 245.8,
+      "launchesPerMin": 6.0,
       "processes": 4,
-      "pssMB": 422.9,
-      "unseenPidsPerMin": 644.7,
-      "wakeupsPerSec": 8969.0
+      "pssMB": 371.5,
+      "unseenPidsPerMin": 752.8,
+      "wakeupsPerSec": 246.7
     },
     "item": {
-      "cpuPct": 0.85,
-      "gpuMB": 238.3,
+      "cpuPct": 1.55,
+      "gpuMB": 244.3,
       "launchesPerMin": 3.0,
       "processes": 3,
-      "pssMB": 340.1,
-      "unseenPidsPerMin": 3.0,
-      "wakeupsPerSec": 121.2
+      "pssMB": 356.0,
+      "unseenPidsPerMin": 417.0,
+      "wakeupsPerSec": 390.0
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": -15.09,
-    "gpuMB": -12.6,
-    "launchesPerMin": -24.0,
-    "pssMB": -82.8,
-    "wakeupsPerSec": -8847.8
+    "cpuPct": -0.4,
+    "gpuMB": -1.5,
+    "launchesPerMin": -3.0,
+    "pssMB": -15.5,
+    "wakeupsPerSec": 143.3
   },
   "id": "valentines",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-16T20:53:12+03:00",
+  "measuredAt": "2026-12-16T21:11:47+03:00",
   "ryoku": "v2.0.0",
   "tier": "light",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "window": {
     "lingerSeconds": 5.0,
     "sampleSeconds": 20.0,
